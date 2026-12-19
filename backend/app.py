@@ -53,7 +53,7 @@ init_lstm_routes(app)
 chatbot_service = ChatbotService()
 
 # MongoDB connection - using the same DB as the login server
-client = MongoClient("mongodb+srv://shayaanpk:QBlvNkoTYFQbXsq1@clusterlogin.mioes.mongodb.net/trading_app?retryWrites=true&w=majority&appName=ClusterLogin")
+client = MongoClient(os.environ["MONGODB_URI"])
 db = client["trading_app"]
 investments_collection = db["investments"]
 sales_collection = db["sold_stocks"]
@@ -61,7 +61,7 @@ sales_collection = db["sold_stocks"]
 users_collection = db["users"]
 
 # JWT Secret key for verifying tokens
-JWT_SECRET = os.environ.get('JWT_SECRET', 'fallback_secret_key_for_development')
+JWT_SECRET = os.environ["JWT_SECRET"]
 
 # Authentication decorator
 def token_required(f):
@@ -339,7 +339,7 @@ def get_sentiment():
         stock = yf.Ticker(ticker)
         
         # Get news data from two sources
-        api = NewsDataApiClient(apikey='pub_736718e9399326ef93bc5d214d31ad00dec04')
+        api = NewsDataApiClient(apikey=os.environ["NEWSDATA_API_KEY"])
         news_data = ""
         
         # Get the news response from newsdata api

@@ -18,6 +18,6 @@ console.log(`File exists: ${fs.existsSync(envPath)}`);
 
 // Log environment variables
 console.log('Environment variables:');
-console.log('MONGODB_URI:', process.env.MONGODB_URI);
+console.log('MONGODB_URI:', Boolean(process.env.MONGODB_URI));
 console.log('JWT_SECRET:', process.env.JWT_SECRET ? 'Set (hidden)' : 'Not set');
 console.log('PORT:', process.env.PORT);

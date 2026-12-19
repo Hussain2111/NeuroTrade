@@ -1,10 +1,11 @@
+import os
 from newsdataapi import NewsDataApiClient
 import ollama
 import yfinance as yf
 
 MODEL = "deepseek-r1:7b"
 
-api = NewsDataApiClient(apikey='pub_736718e9399326ef93bc5d214d31ad00dec04')
+api = NewsDataApiClient(apikey=os.environ["NEWSDATA_API_KEY"])
 STOCK = "Starbucks"
 ticker = yf.Ticker('SBUX')
 

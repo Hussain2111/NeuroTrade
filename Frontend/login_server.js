@@ -31,7 +31,7 @@ app.use(cors({
 app.use(express.json());
 
 // MongoDB connection string
-const MONGODB_URI = 'mongodb+srv://shayaanpk:QBlvNkoTYFQbXsq1@clusterlogin.mioes.mongodb.net/trading_app?retryWrites=true&w=majority&appName=ClusterLogin';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Flag to track MongoDB connection status
 let isMongoConnected = false;
@@ -111,7 +111,7 @@ app.post('/api/auth/register', async (req, res) => {
     // Generate JWT
     const token = jwt.sign(
       { userId: newUser._id }, 
-      process.env.JWT_SECRET || 'fallback_secret_key_for_development',
+      process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
     
@@ -156,7 +156,7 @@ app.post('/api/auth/login', async (req, res) => {
     // Generate JWT
     const token = jwt.sign(
       { userId: user._id }, 
-      process.env.JWT_SECRET || 'fallback_secret_key_for_development',
+      process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
     

@@ -32,3 +32,11 @@ lstm_files/prediction_plot.png
 lstm_files/price_history.png
 lstm_files/training_loss.png
 *.pyc
+
+# Local secrets and personal documents
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+NeuroTrade Group Project Report.pdf
