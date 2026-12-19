@@ -23,7 +23,7 @@ except:
     company_name = STOCK
 
 MODEL = "deepseek-r1:7b"
-api = NewsDataApiClient(apikey='pub_67694630073f7b1a43688748fde40ddfd74bf')
+api = NewsDataApiClient(apikey=os.environ["NEWSDATA_API_KEY"])
 ticker = yf.Ticker(STOCK)
 
 news_data = ""

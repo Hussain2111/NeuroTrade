@@ -25,6 +25,7 @@ type PythonPredictor struct {
 type Prediction struct {
 	NextDayPrice float64   `json:"next_day_price"`
 	RMSE         float64   `json:"rmse"`
+	Naive 		 float64	`json:"naive"`
 	Timestamp    time.Time `json:"timestamp"`
 }
 
@@ -148,6 +149,11 @@ func (p *PythonPredictor) runPython(scriptPath, ticker string) (PythonResponse, 
 	return PythonResponse{}, fmt.Errorf("Python process failed: %w", err)	
 
 	}
+
+	if stderr.Len() > 0 {
+    	log.Printf("Python diagnostics:\n%s", stderr.String())
+	}
+	
 	if err := json.Unmarshal(stdout.Bytes(), &response); err != nil {
 		log.Printf("Python stdout: %q", stdout.String())
 		log.Printf("Python stderr: %q", stderr.String())

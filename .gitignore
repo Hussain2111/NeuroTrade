@@ -40,3 +40,11 @@ venv/
 # Generated ML artifacts
 backend/artifacts/*
 !backend/artifacts/.gitkeep
+
+# Local secrets and personal documents
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+NeuroTrade Group Project Report.pdf

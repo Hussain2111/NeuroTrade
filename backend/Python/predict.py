@@ -3,9 +3,10 @@ import sys
 import datetime
 from pathlib import Path
 from fetch_data import NoMarketData, InsuffcientMarketData, MarketDataUnavailable
+import joblib
 
 try:
-    from windows import test_data, scaler, scaled, timesteps
+    from windows import prepare_prediction
     import numpy as np
     from keras.models import load_model
 
@@ -14,24 +15,20 @@ try:
     out_dir.mkdir(exist_ok=True)
 
     model = load_model(out_dir / f"{ticker}_model.keras")
+    scaler = joblib.load(out_dir / f"{ticker}_scaler.pkl")
 
-    x_test, y_test = [], []
-
-    for i in range(14, len(test_data)):
-        x_test.append(test_data[i-14:i, 0])
-        y_test.append(test_data[i, 0])
-
-    x_test, y_test = np.array(x_test), np.array(y_test)
-    x_test = np.reshape(x_test, (x_test.shape[0], x_test.shape[1], 1))
+    x_test, y_test, recent = prepare_prediction(ticker, scaler)
 
     predictions = model.predict(x_test, verbose=0)
+    naive_pred = x_test[:,-1,0].reshape(-1,1)
 
     predictions = scaler.inverse_transform(predictions)
+    naive_pred = scaler.inverse_transform(naive_pred)
     y_test = scaler.inverse_transform(y_test.reshape(-1, 1))
 
-    RMSE = np.sqrt(np.mean((y_test-predictions)**2)).round(2)
+    predictions_rmse = np.sqrt(np.mean((y_test-predictions)**2)).round(2)
+    naive_rmse = np.sqrt(np.mean((y_test-naive_pred)**2)).round(2)
 
-    recent = scaled[-timesteps:, 0:1].reshape(1, timesteps, 1)
     next_day_scaled = model.predict(recent, verbose=0)
     next_day_price = scaler.inverse_transform(next_day_scaled)[0, 0]
 
@@ -39,7 +36,8 @@ try:
         "status": "success",
         "data": {
             "next_day_price": round(float(next_day_price), 2),
-            "rmse": float(RMSE),
+            "rmse": float(predictions_rmse),
+            "naive": float(naive_rmse),
             "timestamp": datetime.datetime.now(
                 datetime.timezone.utc
             ).isoformat(),
